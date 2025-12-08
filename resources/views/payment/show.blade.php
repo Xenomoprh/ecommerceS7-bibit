@@ -95,7 +95,7 @@
                 </div>
 
                 <!-- QR Code Display -->
-                <div class="bg-gray-100 dark:bg-gray-700 rounded-lg p-6 mb-6 text-center">
+                {{-- <div class="bg-gray-100 dark:bg-gray-700 rounded-lg p-6 mb-6 text-center">
                     <p class="text-gray-600 dark:text-gray-300 font-bold mb-4">QR Code DANA (Scan dengan App DANA)</p>
                     <div class="w-64 h-64 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center mx-auto mb-4">
                         <!-- Placeholder untuk QR - Anda perlu generate QR code dari DANA API -->
@@ -104,6 +104,18 @@
                             <p class="text-gray-600 dark:text-gray-400 text-sm">QR Code DANA</p>
                             <p class="text-gray-500 dark:text-gray-500 text-xs mt-2">Hubungi admin untuk setup QR Code</p>
                         </div>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 font-bold">Atau Transfer ke:</p>
+                    <p class="text-2xl font-bold text-green-600 my-2">+62 XXX-XXXX-XXXX</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">(Nomor DANA Pribadi)</p>
+                </div> --}}
+
+                <!-- QR Code Display -->
+                <div class="bg-gray-100 dark:bg-gray-700 rounded-lg p-6 mb-6 text-center">
+                    <p class="text-gray-600 dark:text-gray-300 font-bold mb-4">QR Code DANA (Scan dengan App DANA)</p>
+                    <div class="w-64 h-64 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <!-- QR Code DANA - Tempat Anda Menempel Gambar QR -->
+                        <img src="{{ asset('images/qr-dana.png') }}" alt="QR Code DANA" class="w-full h-full object-cover rounded-lg">
                     </div>
                     <p class="text-gray-700 dark:text-gray-300 font-bold">Atau Transfer ke:</p>
                     <p class="text-2xl font-bold text-green-600 my-2">+62 XXX-XXXX-XXXX</p>

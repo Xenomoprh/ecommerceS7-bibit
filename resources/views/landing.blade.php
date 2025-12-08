@@ -1,160 +1,241 @@
+<!-- filepath: resources/views/landing.blade.php -->
 @extends('layouts.app')
 
-@section('content')
-<!-- Hero Section -->
-<div class="relative bg-gradient-to-r from-green-600 to-green-700 text-white overflow-hidden">
-    <div class="absolute inset-0 opacity-10">
-        <svg class="w-full h-full" viewBox="0 0 1200 600">
-            <defs>
-                <pattern id="pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-                    <circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="0.5"/>
-                </pattern>
-            </defs>
-            <rect width="1200" height="600" fill="url(#pattern)"/>
-        </svg>
-    </div>
+@section('title', 'Beranda - Cyrus Bibit Berkualitas')
 
-    <div class="relative max-w-7xl mx-auto px-4 py-24 sm:py-32">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <!-- Text Content -->
+@section('content')
+<!-- Hero Section with Image -->
+<section class="relative bg-white dark:bg-gray-900 overflow-hidden pt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-screen">
+            <!-- Left Content -->
             <div class="space-y-8">
-                <div>
-                    <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4">
-                        Bibit Berkualitas untuk Taman Impianmu
+                <div class="space-y-4">
+                    <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-4 py-2 rounded-full text-sm font-semibold">
+                        🌱 Bibit Pilihan Premium
+                    </span>
+                    <h1 class="text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white leading-tight">
+                        Wujudkan Taman <span class="text-green-600">Impianmu</span>
                     </h1>
-                    <p class="text-xl text-green-100 leading-relaxed">
-                        Jual bibit pilihan berkualitas tinggi - buah segar, rempah aromatik, dan tanaman hias cantik. 
-                        Semua dipilih dengan cermat untuk memastikan kesehatan dan pertumbuhan optimal.
+                    <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg">
+                        Dapatkan bibit berkualitas premium: Buah segar yang lezat, Rempah aromatik yang wangi, dan Tanaman hias yang memukau. 
+                        Semua dipilih dengan cermat langsung dari kebun terpercaya untuk kesuksesan tanamanmu.
                     </p>
                 </div>
 
-                <div class="flex gap-4">
-                    <a href="{{ route('products.index') }}" class="inline-block bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors shadow-lg">
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="{{ route('products.index') }}" class="inline-flex items-center justify-center bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
                         <i class="fas fa-shopping-bag mr-2"></i>Belanja Sekarang
                     </a>
-                    <a href="#features" class="inline-block border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:bg-opacity-10 transition-colors">
-                        <i class="fas fa-arrow-down mr-2"></i>Pelajari Lebih Lanjut
+                    <a href="#kategori" class="inline-flex items-center justify-center border-2 border-green-600 text-green-600 hover:bg-green-50 dark:hover:bg-gray-800 font-bold py-4 px-8 rounded-lg transition-all duration-300">
+                        <i class="fas fa-arrow-down mr-2"></i>Jelajahi Produk
                     </a>
                 </div>
 
-                <!-- Stats -->
+                <!-- Trust Badges -->
                 <div class="grid grid-cols-3 gap-4 pt-8">
-                    <div class="bg-green-500 bg-opacity-20 rounded-lg p-4">
-                        <div class="text-3xl font-bold">200+</div>
-                        <div class="text-green-100 text-sm">Produk Tersedia</div>
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-100 dark:bg-green-900">
+                                <i class="fas fa-check text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-900 dark:text-white">200+</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Produk Aktif</p>
+                        </div>
                     </div>
-                    <div class="bg-green-500 bg-opacity-20 rounded-lg p-4">
-                        <div class="text-3xl font-bold">500+</div>
-                        <div class="text-green-100 text-sm">Pelanggan Puas</div>
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-100 dark:bg-green-900">
+                                <i class="fas fa-users text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-900 dark:text-white">5K+</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Pelanggan Puas</p>
+                        </div>
                     </div>
-                    <div class="bg-green-500 bg-opacity-20 rounded-lg p-4">
-                        <div class="text-3xl font-bold">100%</div>
-                        <div class="text-green-100 text-sm">Kualitas Terjamin</div>
+                    <div class="flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-100 dark:bg-green-900">
+                                <i class="fas fa-star text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-900 dark:text-white">4.9★</p>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Rating Terbaik</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Image -->
-            <div class="relative">
-                <div class="bg-green-500 rounded-2xl overflow-hidden shadow-2xl">
-                    <div class="aspect-square bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
-                        <i class="fas fa-seedling text-white text-9xl opacity-20"></i>
+            <!-- Right Image Section -->
+            <div class="relative h-full hidden lg:flex items-center justify-center">
+                <div class="relative w-full aspect-square">
+                    <!-- Decorative Elements -->
+                    <div class="absolute top-0 right-0 w-72 h-72 bg-green-100 dark:bg-green-900 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+                    <div class="absolute -bottom-8 left-20 w-72 h-72 bg-yellow-100 dark:bg-yellow-900 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+                    <div class="absolute -bottom-8 right-20 w-72 h-72 bg-pink-100 dark:bg-pink-900 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+
+                    <!-- Main Image -->
+                    <div class="relative z-10">
+                        <img src="{{ asset('images/hero-plants.jpg') }}" alt="Bibit Berkualitas" class="w-full h-full object-cover rounded-3xl shadow-2xl">
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+
+    <!-- Curved Divider -->
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg class="w-full h-32 text-gray-50 dark:text-gray-800" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0,50 Q300,100 600,100 T1200,50 L1200,120 L0,120 Z" fill="currentColor"></path>
+        </svg>
+    </div>
+</section>
 
 <!-- Features Section -->
-<section id="features" class="py-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Mengapa Pilih CYRUS?</h2>
+<section class="bg-gray-50 dark:bg-gray-800 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold text-gray-900 dark:text-white mb-4">Mengapa Pilih CYRUS?</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Kami berkomitmen memberikan pengalaman terbaik dalam setiap transaksi
+            </p>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <!-- Feature 1 -->
-            <div class="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow text-center">
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-leaf text-green-600 text-2xl"></i>
+            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300">
+                <div class="relative mb-6">
+                    <div class="absolute inset-0 bg-green-100 dark:bg-green-900 rounded-full blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-leaf text-white text-2xl"></i>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold mb-2 text-gray-800">Bibit Berkualitas</h3>
-                <p class="text-gray-600">Semua bibit dipilih langsung dari kebun terpercaya dan dijamin sehat.</p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white text-center mb-3">Bibit Premium</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-center text-sm">
+                    Dipilih langsung dari kebun terpercaya, sehat dan siap tumbuh optimal
+                </p>
             </div>
 
             <!-- Feature 2 -->
-            <div class="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow text-center">
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-truck text-green-600 text-2xl"></i>
+            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300">
+                <div class="relative mb-6">
+                    <div class="absolute inset-0 bg-blue-100 dark:bg-blue-900 rounded-full blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-shipping-fast text-white text-2xl"></i>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold mb-2 text-gray-800">Pengiriman Cepat</h3>
-                <p class="text-gray-600">Bibit dikirim dengan aman dan cepat langsung ke rumah Anda.</p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white text-center mb-3">Pengiriman Aman</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-center text-sm">
+                    Dikemas dengan aman melalui kurir terpercaya JNT, JNE, Pos Indonesia, SiCepat
+                </p>
             </div>
 
             <!-- Feature 3 -->
-            <div class="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow text-center">
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-headset text-green-600 text-2xl"></i>
+            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300">
+                <div class="relative mb-6">
+                    <div class="absolute inset-0 bg-purple-100 dark:bg-purple-900 rounded-full blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-headset text-white text-2xl"></i>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold mb-2 text-gray-800">Customer Support</h3>
-                <p class="text-gray-600">Tim support siap membantu dengan konsultasi gratis tentang perawatan.</p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white text-center mb-3">Konsultasi Gratis</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-center text-sm">
+                    Tim expert siap membantu konsultasi perawatan dan cara menanam dengan benar
+                </p>
             </div>
 
             <!-- Feature 4 -->
-            <div class="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition-shadow text-center">
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-lock text-green-600 text-2xl"></i>
+            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300">
+                <div class="relative mb-6">
+                    <div class="absolute inset-0 bg-red-100 dark:bg-red-900 rounded-full blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fas fa-lock text-white text-2xl"></i>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold mb-2 text-gray-800">Pembayaran Aman</h3>
-                <p class="text-gray-600">Pembayaran melalui DANA Transfer dengan sistem yang aman dan terpercaya.</p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white text-center mb-3">Pembayaran Aman</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-center text-sm">
+                    Transfer DANA yang aman dengan verifikasi manual dari admin kami
+                </p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Categories Section -->
-<section class="py-16">
-    <div class="max-w-7xl mx-auto px-4">
-        <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Kategori Produk</h2>
+<section id="kategori" class="py-20 bg-white dark:bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold text-gray-900 dark:text-white mb-4">Kategori Bibit Kami</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-400">
+                Pilih dari berbagai kategori bibit berkualitas tinggi
+            </p>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Buah -->
-            <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all">
-                <div class="bg-gradient-to-br from-orange-400 to-orange-600 h-64 flex items-center justify-center">
-                    <i class="fas fa-apple-alt text-white text-6xl opacity-20 group-hover:scale-110 transition-transform"></i>
-                </div>
-                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all flex items-center justify-center">
-                    <a href="{{ route('products.index', ['category' => 'buah']) }}" class="text-white text-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <h3 class="text-2xl font-bold mb-2">Bibit Buah</h3>
-                        <p class="mb-4">Mangga, Jeruk, Belimbing & Lebih</p>
-                        <span class="inline-block bg-white text-orange-600 px-6 py-2 rounded-full font-semibold">Lihat Produk</span>
+            <!-- Buah Card -->
+            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96">
+                <!-- Image Background -->
+                <img src="{{ asset('images/category-buah.jpg') }}" alt="Bibit Buah" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70 group-hover:opacity-80 transition-opacity"></div>
+                
+                <!-- Content -->
+                <div class="absolute inset-0 flex flex-col justify-end p-8 text-white transform group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                        <i class="fas fa-apple-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Bibit Buah</h3>
+                    <p class="text-orange-100 mb-4">Mangga, Jeruk, Pepaya, Belimbing & Lebih</p>
+                    <a href="{{ route('products.index', ['category' => 'Buah']) }}" class="inline-flex items-center text-white font-semibold hover:text-orange-300 transition-colors">
+                        Lihat Koleksi <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
             </div>
 
-            <!-- Rempah -->
-            <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all">
-                <div class="bg-gradient-to-br from-amber-400 to-amber-600 h-64 flex items-center justify-center">
-                    <i class="fas fa-pepper-hot text-white text-6xl opacity-20 group-hover:scale-110 transition-transform"></i>
-                </div>
-                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all flex items-center justify-center">
-                    <a href="{{ route('products.index', ['category' => 'rempah']) }}" class="text-white text-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <h3 class="text-2xl font-bold mb-2">Bibit Rempah</h3>
-                        <p class="mb-4">Jahe, Kunyit, Lada & Lebih</p>
-                        <span class="inline-block bg-white text-amber-600 px-6 py-2 rounded-full font-semibold">Lihat Produk</span>
+            <!-- Rempah Card -->
+            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96">
+                <!-- Image Background -->
+                <img src="{{ asset('images/category-rempah.jpg') }}" alt="Bibit Rempah" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70 group-hover:opacity-80 transition-opacity"></div>
+                
+                <!-- Content -->
+                <div class="absolute inset-0 flex flex-col justify-end p-8 text-white transform group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                        <i class="fas fa-pepper-hot text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Bibit Rempah</h3>
+                    <p class="text-amber-100 mb-4">Jahe, Kunyit, Lada, Cengkeh & Lebih</p>
+                    <a href="{{ route('products.index', ['category' => 'Rempah']) }}" class="inline-flex items-center text-white font-semibold hover:text-amber-300 transition-colors">
+                        Lihat Koleksi <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
             </div>
 
-            <!-- Hias -->
-            <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all">
-                <div class="bg-gradient-to-br from-pink-400 to-pink-600 h-64 flex items-center justify-center">
-                    <i class="fas fa-flower text-white text-6xl opacity-20 group-hover:scale-110 transition-transform"></i>
-                </div>
-                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all flex items-center justify-center">
-                    <a href="{{ route('products.index', ['category' => 'hias']) }}" class="text-white text-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <h3 class="text-2xl font-bold mb-2">Tanaman Hias</h3>
-                        <p class="mb-4">Monstera, Pothos, Kaktus & Lebih</p>
-                        <span class="inline-block bg-white text-pink-600 px-6 py-2 rounded-full font-semibold">Lihat Produk</span>
+            <!-- Hias Card -->
+            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96">
+                <!-- Image Background -->
+                <img src="{{ asset('images/category-hias.jpg') }}" alt="Tanaman Hias" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70 group-hover:opacity-80 transition-opacity"></div>
+                
+                <!-- Content -->
+                <div class="absolute inset-0 flex flex-col justify-end p-8 text-white transform group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mb-4 shadow-lg">
+                        <i class="fas fa-flower text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">Tanaman Hias</h3>
+                    <p class="text-pink-100 mb-4">Monstera, Pothos, Kaktus, Bunga & Lebih</p>
+                    <a href="{{ route('products.index', ['category' => 'Hias']) }}" class="inline-flex items-center text-white font-semibold hover:text-pink-300 transition-colors">
+                        Lihat Koleksi <i class="fas fa-arrow-right ml-2"></i>
                     </a>
                 </div>
             </div>
@@ -162,17 +243,70 @@
     </div>
 </section>
 
-<!-- CTA Section -->
-<section class="bg-gradient-to-r from-green-600 to-green-700 text-white py-16">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-        <h2 class="text-4xl font-bold mb-4">Siap Memulai Taman Impianmu?</h2>
-        <p class="text-xl mb-8 text-green-100">
-            Bergabunglah dengan ribuan pelanggan puas yang telah merasakan kualitas bibit dari CYRUS.
-        </p>
-        <a href="{{ route('products.index') }}" class="inline-block bg-white text-green-600 px-10 py-4 rounded-lg font-bold text-lg hover:bg-gray-50 transition-colors">
-            <i class="fas fa-shopping-cart mr-2"></i>Jelajahi Semua Produk
-        </a>
+<!-- Stats Section -->
+<section class="bg-gradient-to-r from-green-600 to-green-700 dark:from-green-900 dark:to-green-800 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="text-center text-white">
+                <div class="text-5xl font-bold mb-2">{{ \App\Models\Product::count() }}+</div>
+                <p class="text-lg text-green-100">Produk Berkualitas</p>
+            </div>
+            <div class="text-center text-white">
+                <div class="text-5xl font-bold mb-2">{{ \App\Models\Order::where('status', 'delivered')->count() }}+</div>
+                <p class="text-lg text-green-100">Pesanan Terselesaikan</p>
+            </div>
+            <div class="text-center text-white">
+                <div class="text-5xl font-bold mb-2">{{ \App\Models\User::where('id', '!=', 1)->count() }}+</div>
+                <p class="text-lg text-green-100">Pelanggan Puas</p>
+            </div>
+            <div class="text-center text-white">
+                <div class="text-5xl font-bold mb-2">{{ \App\Models\Category::count() }}</div>
+                <p class="text-lg text-green-100">Kategori Bibit</p>
+            </div>
+        </div>
     </div>
 </section>
+
+<!-- CTA Final Section -->
+<section class="bg-white dark:bg-gray-900 py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-5xl font-bold text-gray-900 dark:text-white mb-6">
+            Siap Memulai Petualangan Berkebun?
+        </h2>
+        <p class="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto">
+            Bergabunglah dengan ribuan pelanggan kami yang telah merasakan kepuasan berbelanja bibit berkualitas tinggi dari CYRUS. 
+            Dapatkan bibit impian Anda hari ini!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ route('products.index') }}" class="inline-flex items-center justify-center bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold py-4 px-10 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
+                <i class="fas fa-shopping-bag mr-2"></i>Mulai Berbelanja
+            </a>
+            <a href="#kategori" class="inline-flex items-center justify-center border-2 border-green-600 text-green-600 hover:bg-green-50 dark:hover:bg-gray-800 font-bold py-4 px-10 rounded-lg transition-all duration-300">
+                <i class="fas fa-search mr-2"></i>Jelajahi Katalog
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Add animation styles -->
+<style>
+    @keyframes blob {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(30px, -50px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    .animate-blob {
+        animation: blob 7s infinite;
+    }
+
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
+</style>
 
 @endsection
