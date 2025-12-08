@@ -140,9 +140,13 @@
             <div class="bg-white dark:bg-gray-800 shadow-md p-4 border-b dark:border-gray-700">
                 <div class="flex justify-between items-center">
                     <h2 class="text-2xl font-bold text-gray-800 dark:text-white"><?php echo $__env->yieldContent('page-title', 'Admin Panel'); ?></h2>
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-3">
                         <span class="text-gray-700 dark:text-gray-300"><?php echo e(auth()->user()->name); ?></span>
-                        <img src="https://via.placeholder.com/40" alt="Avatar" class="w-10 h-10 rounded-full">
+                        <!-- Avatar Circle -->
+                        <div class="w-10 h-10 bg-green-200 dark:bg-green-700 rounded-full flex items-center justify-center font-bold text-green-800 dark:text-green-200 border-2 border-green-300 dark:border-green-600 shadow-sm">
+                            <?php echo e(strtoupper(substr(auth()->user()->name, 0, 1))); ?>
+
+                        </div>
                     </div>
                 </div>
             </div>

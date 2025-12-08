@@ -150,19 +150,49 @@
 
                         <div class="flex items-center space-x-4">
                             <div class="relative group">
-                                <button class="text-white hover:text-green-100 flex items-center">
-                                    <i class="fas fa-user-circle mr-1"></i>{{ auth()->user()->name }}
-                                    <i class="fas fa-chevron-down ml-1 text-sm"></i>
+                                <button class="flex items-center space-x-2 hover:opacity-80 transition">
+                                    <!-- Avatar Circle -->
+                                    <div class="w-10 h-10 bg-green-200 dark:bg-green-700 rounded-full flex items-center justify-center font-bold text-green-800 dark:text-green-200 border-2 border-white dark:border-green-600">
+                                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                                    </div>
+                                    <!-- Name and Dropdown Icon -->
+                                    <div class="text-white flex items-center hidden sm:flex">
+                                        <span class="mr-1">{{ auth()->user()->name }}</span>
+                                        <i class="fas fa-chevron-down text-sm"></i>
+                                    </div>
                                 </button>
                                 <!-- Dropdown Menu -->
-                                <div class="hidden group-hover:block absolute right-0 mt-0 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg py-2 z-50">
-                                    <a href="{{ route('settings.index') }}" class="block px-4 py-2 text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700">
-                                        <i class="fas fa-cog mr-2"></i>Pengaturan
+                                <div class="hidden group-hover:block absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-xl py-2 z-50">
+                                    <!-- User Info Header -->
+                                    <div class="px-4 py-3 border-b dark:border-gray-700">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-12 h-12 bg-green-200 dark:bg-green-700 rounded-full flex items-center justify-center font-bold text-lg text-green-800 dark:text-green-200">
+                                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-gray-900 dark:text-white">{{ auth()->user()->name }}</p>
+                                                <p class="text-sm text-gray-600 dark:text-gray-400">{{ auth()->user()->email }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Menu Items -->
+                                    <a href="{{ route('settings.index') }}" class="block px-4 py-2 text-gray-800 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                        <i class="fas fa-cog mr-2 text-green-600"></i>Pengaturan
                                     </a>
-                                    <form action="{{ route('logout') }}" method="POST" class="block">
+                                    
+                                    @if(auth()->user()->isAdmin())
+                                        <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-gray-800 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                            <i class="fas fa-chart-bar mr-2 text-blue-600"></i>Dashboard Admin
+                                        </a>
+                                    @endif
+                                    
+                                    <hr class="my-2 dark:border-gray-700">
+                                    
+                                    <form action="{{ route('logout') }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="w-full text-left px-4 py-2 text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700">
-                                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                        <button type="submit" class="w-full text-left px-4 py-2 text-gray-800 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                                            <i class="fas fa-sign-out-alt mr-2 text-red-600"></i>Logout
                                         </button>
                                     </form>
                                 </div>
