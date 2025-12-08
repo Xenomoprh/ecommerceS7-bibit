@@ -215,7 +215,7 @@ unset($__errorArgs, $__bag); ?>
                     <i class="fas fa-palette text-green-600 mr-2"></i>Preferensi Tema
                 </h2>
 
-                <form action="<?php echo e(route('settings.updateTheme')); ?>" method="POST" class="space-y-6">
+                <form action="<?php echo e(route('settings.updateTheme')); ?>" method="POST" class="space-y-6" id="themeForm">
                     <?php echo csrf_field(); ?>
 
                     <!-- Theme Selection -->
@@ -223,7 +223,7 @@ unset($__errorArgs, $__bag); ?>
                         <!-- Light Theme -->
                         <label class="flex items-center p-4 border-2 rounded-lg cursor-pointer transition <?php echo e($user->theme_preference === 'light' ? 'border-green-500 bg-green-50 dark:bg-green-900' : 'border-gray-300 dark:border-gray-600 hover:border-gray-400'); ?>">
                             <input type="radio" name="theme_preference" value="light" <?php echo e($user->theme_preference === 'light' ? 'checked' : ''); ?> 
-                                   class="w-4 h-4 text-green-600 cursor-pointer">
+                                   class="w-4 h-4 text-green-600 cursor-pointer" onchange="submitThemeForm()">
                             <div class="ml-4">
                                 <div class="flex items-center">
                                     <i class="fas fa-sun text-yellow-400 text-2xl mr-3"></i>
@@ -238,7 +238,7 @@ unset($__errorArgs, $__bag); ?>
                         <!-- Dark Theme -->
                         <label class="flex items-center p-4 border-2 rounded-lg cursor-pointer transition <?php echo e($user->theme_preference === 'dark' ? 'border-green-500 bg-green-50 dark:bg-green-900' : 'border-gray-300 dark:border-gray-600 hover:border-gray-400'); ?>">
                             <input type="radio" name="theme_preference" value="dark" <?php echo e($user->theme_preference === 'dark' ? 'checked' : ''); ?> 
-                                   class="w-4 h-4 text-green-600 cursor-pointer">
+                                   class="w-4 h-4 text-green-600 cursor-pointer" onchange="submitThemeForm()">
                             <div class="ml-4">
                                 <div class="flex items-center">
                                     <i class="fas fa-moon text-indigo-400 text-2xl mr-3"></i>
@@ -253,7 +253,7 @@ unset($__errorArgs, $__bag); ?>
                         <!-- Auto Theme -->
                         <label class="flex items-center p-4 border-2 rounded-lg cursor-pointer transition <?php echo e($user->theme_preference === 'auto' ? 'border-green-500 bg-green-50 dark:bg-green-900' : 'border-gray-300 dark:border-gray-600 hover:border-gray-400'); ?>">
                             <input type="radio" name="theme_preference" value="auto" <?php echo e($user->theme_preference === 'auto' ? 'checked' : ''); ?> 
-                                   class="w-4 h-4 text-green-600 cursor-pointer">
+                                   class="w-4 h-4 text-green-600 cursor-pointer" onchange="submitThemeForm()">
                             <div class="ml-4">
                                 <div class="flex items-center">
                                     <i class="fas fa-circle-half-stroke text-gray-500 text-2xl mr-3"></i>
@@ -269,14 +269,9 @@ unset($__errorArgs, $__bag); ?>
                     <!-- Info Box -->
                     <div class="bg-blue-50 dark:bg-blue-900 border border-blue-200 dark:border-blue-700 rounded-lg p-4">
                         <p class="text-sm text-blue-700 dark:text-blue-300">
-                            <i class="fas fa-info-circle mr-2"></i>Tema gelap mengurangi kelelahan mata saat menggunakan aplikasi pada malam hari.
+                            <i class="fas fa-info-circle mr-2"></i>Pilih tema favorit Anda. Perubahan akan diterapkan secara otomatis.
                         </p>
                     </div>
-
-                    <!-- Submit Button -->
-                    <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-3 rounded-lg transition duration-200 transform hover:scale-105">
-                        <i class="fas fa-check mr-2"></i>Simpan Preferensi
-                    </button>
                 </form>
             </div>
         </div>
@@ -302,6 +297,10 @@ function showTab(tabName) {
     // Add active state to clicked tab
     event.target.closest('.settings-tab').classList.remove('text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-100', 'dark:hover:bg-gray-700');
     event.target.closest('.settings-tab').classList.add('bg-green-100', 'dark:bg-green-900', 'text-green-700', 'dark:text-green-300', 'font-semibold');
+}
+
+function submitThemeForm() {
+    document.getElementById('themeForm').submit();
 }
 </script>
 <?php $__env->stopSection(); ?>

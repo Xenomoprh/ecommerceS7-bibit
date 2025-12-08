@@ -1,24 +1,34 @@
 <!DOCTYPE html>
-<html lang="id" class="{{ auth()->check() && auth()->user()->theme_preference === 'dark' ? 'dark' : (auth()->check() && auth()->user()->theme_preference === 'auto' ? '' : '') }}">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Cyrus - Penjualan Bibit')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        // Apply dark mode based on user preference
-        @if(auth()->check())
-            const themePreference = '{{ auth()->user()->theme_preference }}';
-            if (themePreference === 'dark') {
-                document.documentElement.classList.add('dark');
-            } else if (themePreference === 'auto') {
+        // CRITICAL: Apply theme IMMEDIATELY before any rendering
+        (function() {
+            @if(auth()->check())
+                const userTheme = '{{ auth()->user()->theme_preference ?? "light" }}';
+            @else
+                const userTheme = 'light';
+            @endif
+            
+            const htmlEl = document.documentElement;
+            
+            // Remove all theme classes first
+            htmlEl.classList.remove('dark');
+            
+            // Apply user preference
+            if (userTheme === 'dark') {
+                htmlEl.classList.add('dark');
+            } else if (userTheme === 'auto') {
                 if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    document.documentElement.classList.add('dark');
+                    htmlEl.classList.add('dark');
                 }
-            } else {
-                document.documentElement.classList.remove('dark');
             }
-        @endif
+            // light theme - no class needed
+        })();
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>

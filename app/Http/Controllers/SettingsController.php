@@ -79,7 +79,9 @@ class SettingsController extends Controller
 
         $user->update($validated);
 
+        // Return with refresh flag to trigger client-side theme update
         return redirect()->route('settings.index')
-            ->with('success', 'Preferensi tema berhasil diperbarui!');
+            ->with('success', 'Preferensi tema berhasil diperbarui!')
+            ->with('theme_changed', true);
     }
 }
