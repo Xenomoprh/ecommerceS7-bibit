@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id" class="{{ auth()->check() && auth()->user()->theme_preference === 'dark' ? 'dark' : (auth()->check() && auth()->user()->theme_preference === 'auto' ? '' : '') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Cyrus - Penjualan Bibit')</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Apply dark mode based on user preference
+        @if(auth()->check())
+            const themePreference = '{{ auth()->user()->theme_preference }}';
+            if (themePreference === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else if (themePreference === 'auto') {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.classList.add('dark');
+                }
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        @endif
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .navbar-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast {
+            pointer-events: auto;
+            margin-bottom: 10px;
+            animation: slideInRight 0.3s ease-out forwards;
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-exit {
+            animation: slideOutRight 0.3s ease-in forwards;
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .toast-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-left: 4px solid #047857;
+        }
+
+        .toast-error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border-left: 4px solid #991b1b;
+        }
+
+        .toast-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border-left: 4px solid #b45309;
+        }
+
+        .toast-info {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            border-left: 4px solid #1e40af;
+        }
+
+        /* Dark Mode Transitions */
+        html {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar-sticky bg-green-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="{{ route('home') }}" class="text-white font-bold text-2xl">
+                        <i class="fas fa-leaf mr-2"></i>CYRUS
+                    </a>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{{ route('home') }}" class="text-white hover:text-green-100">Home</a>
+                    <a href="{{ route('products.index') }}" class="text-white hover:text-green-100">
+                        <i class="fas fa-shopping-bag mr-1"></i>Belanja
+                    </a>
+                    
+                    @auth
+                        @if(auth()->user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="text-white hover:text-green-100">
+                                <i class="fas fa-cog mr-1"></i>Admin
+                            </a>
+                        @endif
+                        
+                        <a href="{{ route('cart.index') }}" class="text-white hover:text-green-100">
+                            <i class="fas fa-shopping-cart mr-1"></i>Keranjang
+                        </a>
+                        
+                        <a href="{{ route('orders.index') }}" class="text-white hover:text-green-100">
+                            <i class="fas fa-box mr-1"></i>Pesanan
+                        </a>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="relative group">
+                                <button class="text-white hover:text-green-100 flex items-center">
+                                    <i class="fas fa-user-circle mr-1"></i>{{ auth()->user()->name }}
+                                    <i class="fas fa-chevron-down ml-1 text-sm"></i>
+                                </button>
+                                <!-- Dropdown Menu -->
+                                <div class="hidden group-hover:block absolute right-0 mt-0 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg py-2 z-50">
+                                    <a href="{{ route('settings.index') }}" class="block px-4 py-2 text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <i class="fas fa-cog mr-2"></i>Pengaturan
+                                    </a>
+                                    <form action="{{ route('logout') }}" method="POST" class="block">
+                                        @csrf
+                                        <button type="submit" class="w-full text-left px-4 py-2 text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700">
+                                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    @else
+                        <a href="{{ route('login') }}" class="text-white hover:text-green-100">Login</a>
+                        <a href="{{ route('register.form') }}" class="bg-white text-green-600 px-4 py-2 rounded-lg hover:bg-green-50">
+                            Daftar
+                        </a>
+                    @endauth
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    @yield('content')
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4"><i class="fas fa-leaf mr-2"></i>CYRUS</h3>
+                    <p class="text-gray-400">Penjualan bibit berkualitas: Buah, Rempah, dan Hias</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Informasi</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#" class="hover:text-white">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-white">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="hover:text-white">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Hubungi Kami</h4>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-phone mr-2"></i>+62 XXX-XXXX-XXXX</p>
+                    <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i>info@cyrus.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 CYRUS. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Script -->
+    <script>
+        // Toast Helper
+        const showToast = (message, type = 'success', duration = 5000) => {
+            const container = document.getElementById('toastContainer');
+            
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type} rounded-lg shadow-lg p-4 flex items-start gap-3`;
+            
+            // Icon mapping
+            const icons = {
+                'success': '<i class="fas fa-check-circle text-xl"></i>',
+                'error': '<i class="fas fa-exclamation-circle text-xl"></i>',
+                'warning': '<i class="fas fa-exclamation-triangle text-xl"></i>',
+                'info': '<i class="fas fa-info-circle text-xl"></i>'
+            };
+            
+            toast.innerHTML = `
+                <div class="flex-shrink-0">
+                    ${icons[type] || icons['info']}
+                </div>
+                <div class="flex-1">
+                    <p class="font-semibold text-sm">${message}</p>
+                </div>
+                <button onclick="this.parentElement.parentElement.classList.add('toast-exit'); setTimeout(() => this.parentElement.parentElement.remove(), 300)" class="flex-shrink-0 text-white hover:opacity-80 transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Auto remove after duration
+            if (duration > 0) {
+                setTimeout(() => {
+                    toast.classList.add('toast-exit');
+                    setTimeout(() => toast.remove(), 300);
+                }, duration);
+            }
+        };
+
+        // Auto-show Laravel session messages
+        @if (session('success'))
+            showToast('{{ session('success') }}', 'success');
+        @endif
+
+        @if (session('error'))
+            showToast('{{ session('error') }}', 'error');
+        @endif
+
+        @if (session('warning'))
+            showToast('{{ session('warning') }}', 'warning');
+        @endif
+
+        @if (session('info'))
+            showToast('{{ session('info') }}', 'info');
+        @endif
+    </script>
+</body>
+</html>

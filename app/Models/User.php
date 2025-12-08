@@ -21,6 +21,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'phone',
+        'address',
+        'theme_preference',
     ];
 
     /**
@@ -42,4 +46,22 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    // Relasi dengan Cart
+    public function carts()
+    {
+        return $this->hasMany(Cart::class);
+    }
+
+    // Relasi dengan Order
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    // Check apakah user adalah admin
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
 }
