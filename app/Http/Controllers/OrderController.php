@@ -89,11 +89,37 @@ class OrderController extends Controller
     }
 
     // Admin methods
-    public function adminIndex()
+    public function adminIndex(Request $request)
     {
-        $orders = Order::with('user', 'items', 'payment')
-                       ->orderByDesc('created_at')
-                       ->paginate(15);
+        $query = Order::with('user', 'items', 'payment');
+
+        // Search by order number or customer name/email
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('order_number', 'like', "%{$search}%")
+                  ->orWhereHas('user', function ($q) use ($search) {
+                      $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        // Filter by status
+        if ($request->filled('status')) {
+            $query->where('status', $request->input('status'));
+        }
+
+        // Filter by date range
+        if ($request->filled('date_from')) {
+            $query->whereDate('created_at', '>=', $request->input('date_from'));
+        }
+
+        if ($request->filled('date_to')) {
+            $query->whereDate('created_at', '<=', $request->input('date_to'));
+        }
+
+        $orders = $query->orderByDesc('created_at')->paginate(15);
 
         return view('admin.orders.index', compact('orders'));
     }

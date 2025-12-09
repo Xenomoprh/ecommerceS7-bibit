@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Cart;
+use App\Helpers\CartHelper;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -10,13 +10,8 @@ class CartController extends Controller
 {
     public function index()
     {
-        $cartItems = Cart::where('user_id', auth()->id())
-                         ->with('product')
-                         ->get();
-        
-        $total = $cartItems->sum(function ($item) {
-            return $item->product->price * $item->quantity;
-        });
+        $cartItems = CartHelper::getCart();
+        $total = CartHelper::getTotal();
 
         return view('cart.index', compact('cartItems', 'total'));
     }
@@ -28,57 +23,72 @@ class CartController extends Controller
             'quantity' => 'required|integer|min:1',
         ]);
 
-        $product = Product::findOrFail($validated['product_id']);
+        $result = CartHelper::addToCart($validated['product_id'], $validated['quantity']);
 
-        if ($product->stock < $validated['quantity']) {
-            return back()->with('error', 'Stok tidak cukup!');
+        if ($result['success']) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => $result['message'],
+                    'count' => CartHelper::getCount(),
+                ]);
+            }
+            return back()->with('success', $result['message']);
         }
 
-        $cartItem = Cart::where('user_id', auth()->id())
-                        ->where('product_id', $validated['product_id'])
-                        ->first();
-
-        if ($cartItem) {
-            $cartItem->quantity += $validated['quantity'];
-            $cartItem->save();
-        } else {
-            Cart::create([
-                'user_id' => auth()->id(),
-                'product_id' => $validated['product_id'],
-                'quantity' => $validated['quantity'],
-            ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => false,
+                'message' => $result['message'],
+            ], 422);
         }
 
-        return back()->with('success', 'Produk berhasil ditambahkan ke keranjang!');
+        return back()->with('error', $result['message']);
     }
 
     public function update(Request $request, string $id)
     {
-        $cartItem = Cart::where('id', $id)
-                        ->where('user_id', auth()->id())
-                        ->firstOrFail();
-
         $validated = $request->validate([
             'quantity' => 'required|integer|min:1',
         ]);
 
-        if ($cartItem->product->stock < $validated['quantity']) {
-            return back()->with('error', 'Stok tidak cukup!');
+        $result = CartHelper::updateQuantity($id, $validated['quantity']);
+
+        if ($result['success']) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'quantity' => $result['quantity'],
+                    'subtotal' => $result['subtotal'],
+                    'total' => $result['total'],
+                    'message' => $result['message'],
+                ]);
+            }
+            return back()->with('success', $result['message']);
         }
 
-        $cartItem->update($validated);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => false,
+                'message' => $result['message'],
+            ], 422);
+        }
 
-        return back()->with('success', 'Keranjang berhasil diperbarui!');
+        return back()->with('error', $result['message']);
     }
 
-    public function destroy(string $id)
+    public function destroy(string $id, Request $request)
     {
-        $cartItem = Cart::where('id', $id)
-                        ->where('user_id', auth()->id())
-                        ->firstOrFail();
+        $result = CartHelper::removeFromCart($id);
 
-        $cartItem->delete();
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'total' => $result['total'],
+                'message' => $result['message'],
+            ]);
+        }
 
-        return back()->with('success', 'Produk berhasil dihapus dari keranjang!');
+        return back()->with('success', $result['message']);
     }
 }

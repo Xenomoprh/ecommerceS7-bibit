@@ -8,7 +8,7 @@
         <i class="fas fa-shopping-cart mr-2"></i>Keranjang Belanja
     </h1>
 
-    @if($cartItems->count() > 0)
+    @if(count($cartItems) > 0)
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Cart Items -->
             <div class="lg:col-span-2">
@@ -30,39 +30,39 @@
                                         <td class="px-6 py-4">
                                             <div class="flex items-center gap-4">
                                                 <div class="w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden">
-                                                    @if($item->product->image)
-                                                        <img src="{{ asset('storage/' . $item->product->image) }}" alt="{{ $item->product->name }}" class="w-full h-full object-cover">
+                                                    @if($item['product']->image)
+                                                        <img src="{{ asset('storage/' . $item['product']->image) }}" alt="{{ $item['product']->name }}" class="w-full h-full object-cover">
                                                     @else
                                                         <i class="fas fa-image text-2xl text-gray-400 dark:text-gray-500 flex items-center justify-center h-full"></i>
                                                     @endif
                                                 </div>
                                                 <div>
-                                                    <p class="font-bold text-gray-900 dark:text-white">{{ $item->product->name }}</p>
-                                                    <p class="text-sm text-gray-600 dark:text-gray-400">{{ $item->product->category->name }}</p>
+                                                    <p class="font-bold text-gray-900 dark:text-white">{{ $item['product']->name }}</p>
+                                                    <p class="text-sm text-gray-600 dark:text-gray-400">{{ $item['product']->category->name }}</p>
                                                 </div>
                                             </div>
                                         </td>
                                         <td class="px-6 py-4 text-center text-gray-900 dark:text-white">
-                                            Rp{{ number_format($item->product->price, 0, ',', '.') }}
+                                            Rp{{ number_format($item['product']->price, 0, ',', '.') }}
                                         </td>
                                         <td class="px-6 py-4">
-                                            <form action="{{ route('cart.update', $item->id) }}" method="POST" class="flex items-center justify-center gap-2">
-                                                @csrf
-                                                @method('PATCH')
-                                                <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" max="{{ $item->product->stock }}" class="w-16 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-center bg-white dark:bg-gray-700 text-gray-900 dark:text-white" onchange="this.form.submit()">
-                                            </form>
+                                            <div class="flex items-center justify-center gap-2">
+                                                <button type="button" class="qty-decrease px-2 py-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded text-gray-900 dark:text-white font-bold transition" data-product-id="{{ $item['product_id'] }}" data-current="{{ $item['quantity'] }}">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
+                                                <input type="number" name="quantity" value="{{ $item['quantity'] }}" min="1" max="{{ $item['product']->stock }}" class="qty-input w-16 px-2 py-1 border border-gray-300 dark:border-gray-600 rounded text-center bg-white dark:bg-gray-700 text-gray-900 dark:text-white" data-product-id="{{ $item['product_id'] }}" data-stock="{{ $item['product']->stock }}" readonly>
+                                                <button type="button" class="qty-increase px-2 py-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 rounded text-gray-900 dark:text-white font-bold transition" data-product-id="{{ $item['product_id'] }}" data-current="{{ $item['quantity'] }}">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                            </div>
                                         </td>
-                                        <td class="px-6 py-4 text-right font-bold text-lg text-gray-900 dark:text-white">
-                                            Rp{{ number_format($item->product->price * $item->quantity, 0, ',', '.') }}
+                                        <td class="px-6 py-4 text-right font-bold text-lg text-gray-900 dark:text-white" data-product-id="{{ $item['product_id'] }}">
+                                            Rp{{ number_format($item['product']->price * $item['quantity'], 0, ',', '.') }}
                                         </td>
                                         <td class="px-6 py-4 text-center">
-                                            <form action="{{ route('cart.delete', $item->id) }}" method="POST" class="inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 font-bold" onclick="return confirm('Hapus dari keranjang?')">
-                                                    <i class="fas fa-trash mr-2"></i>Hapus
-                                                </button>
-                                            </form>
+                                            <button type="button" class="delete-item text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 font-bold transition" data-product-id="{{ $item['product_id'] }}" onclick="return confirm('Hapus dari keranjang?')">
+                                                <i class="fas fa-trash mr-2"></i>Hapus
+                                            </button>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -129,4 +129,161 @@
         </div>
     @endif
 </div>
+
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Increase quantity
+    document.querySelectorAll('.qty-increase').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const productId = this.dataset.productId;
+            const input = document.querySelector(`.qty-input[data-product-id="${productId}"]`);
+            const stock = parseInt(input.dataset.stock);
+            let currentQty = parseInt(input.value);
+            
+            if (currentQty < stock) {
+                updateQuantity(productId, currentQty + 1, input);
+            } else {
+                showNotification('Stok tidak cukup!', 'warning');
+            }
+        });
+    });
+
+    // Decrease quantity
+    document.querySelectorAll('.qty-decrease').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const productId = this.dataset.productId;
+            const input = document.querySelector(`.qty-input[data-product-id="${productId}"]`);
+            let currentQty = parseInt(input.value);
+            
+            if (currentQty > 1) {
+                updateQuantity(productId, currentQty - 1, input);
+            }
+        });
+    });
+
+    // Delete item
+    document.querySelectorAll('.delete-item').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const productId = this.dataset.productId;
+            if (confirm('Hapus dari keranjang?')) {
+                deleteItem(productId);
+            }
+        });
+    });
+});
+
+function updateQuantity(productId, quantity, inputElement) {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+    
+    fetch(`{{ route('cart.update', '') }}/${productId}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken,
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({ quantity: quantity })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update input value
+            inputElement.value = quantity;
+            
+            // Update subtotal
+            const row = inputElement.closest('tr');
+            const subtotalCell = row.querySelector(`td[data-product-id="${productId}"]`);
+            if (subtotalCell) {
+                subtotalCell.textContent = 'Rp' + data.subtotal.toLocaleString('id-ID');
+            }
+            
+            // Update total
+            document.querySelectorAll('.text-green-600').forEach(el => {
+                if (el.textContent.includes('Rp')) {
+                    el.textContent = 'Rp' + data.total.toLocaleString('id-ID');
+                }
+            });
+            
+            showNotification('Keranjang berhasil diperbarui!', 'success');
+        } else {
+            showNotification(data.message, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('Gagal memperbarui keranjang', 'error');
+    });
+}
+
+function deleteItem(productId) {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+    
+    fetch(`{{ route('cart.delete', '') }}/${productId}`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken,
+            'Accept': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Find and remove row
+            const row = document.querySelector(`.qty-input[data-product-id="${productId}"]`)?.closest('tr');
+            if (row) {
+                row.style.opacity = '0';
+                setTimeout(() => {
+                    row.remove();
+                    
+                    // Check if table is empty
+                    const tbody = document.querySelector('table tbody');
+                    if (!tbody || tbody.children.length === 0) {
+                        location.reload();
+                    } else {
+                        // Update total
+                        document.querySelectorAll('.text-green-600').forEach(el => {
+                            if (el.textContent.includes('Rp')) {
+                                el.textContent = 'Rp' + data.total.toLocaleString('id-ID');
+                            }
+                        });
+                    }
+                }, 300);
+            }
+            
+            showNotification(data.message, 'success');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showNotification('Gagal menghapus produk', 'error');
+    });
+}
+
+function showNotification(message, type = 'success') {
+    const bgColor = {
+        'success': 'bg-green-600',
+        'error': 'bg-red-600',
+        'warning': 'bg-yellow-600',
+        'info': 'bg-blue-600'
+    }[type] || 'bg-green-600';
+
+    const toast = document.createElement('div');
+    toast.className = `fixed bottom-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
+    toast.textContent = message;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+</script>
 @endsection

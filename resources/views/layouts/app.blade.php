@@ -148,51 +148,55 @@
                             <i class="fas fa-box mr-1"></i>Pesanan
                         </a>
 
-                        <div class="flex items-center space-x-4">
-                            <div class="relative group">
-                                <button class="flex items-center space-x-2 hover:opacity-80 transition">
+                        <div class="flex items-center space-x-2">
+                            <div class="relative">
+                                <button id="userMenuBtn" class="flex items-center space-x-2 hover:opacity-80 transition p-2 rounded-lg hover:bg-green-700">
                                     <!-- Avatar Circle -->
-                                    <div class="w-10 h-10 bg-green-200 dark:bg-green-700 rounded-full flex items-center justify-center font-bold text-green-800 dark:text-green-200 border-2 border-white dark:border-green-600">
+                                    <div class="w-9 h-9 bg-green-200 dark:bg-green-600 rounded-full flex items-center justify-center font-bold text-sm text-green-800 dark:text-green-100 border-2 border-white dark:border-green-500 flex-shrink-0">
                                         {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                                     </div>
                                     <!-- Name and Dropdown Icon -->
                                     <div class="text-white flex items-center hidden sm:flex">
-                                        <span class="mr-1">{{ auth()->user()->name }}</span>
-                                        <i class="fas fa-chevron-down text-sm"></i>
+                                        <span class="mr-1 text-sm">{{ auth()->user()->name }}</span>
+                                        <i class="fas fa-chevron-down text-xs"></i>
                                     </div>
                                 </button>
+                                
                                 <!-- Dropdown Menu -->
-                                <div class="hidden group-hover:block absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-xl py-2 z-50">
+                                <div id="userDropdown" class="hidden absolute right-0 mt-1 w-64 bg-white dark:bg-gray-800 rounded-lg shadow-2xl py-2 z-50">
                                     <!-- User Info Header -->
-                                    <div class="px-4 py-3 border-b dark:border-gray-700">
+                                    <div class="px-4 py-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900 rounded-t-lg">
                                         <div class="flex items-center space-x-3">
-                                            <div class="w-12 h-12 bg-green-200 dark:bg-green-700 rounded-full flex items-center justify-center font-bold text-lg text-green-800 dark:text-green-200">
+                                            <div class="w-14 h-14 bg-green-200 dark:bg-green-600 rounded-full flex items-center justify-center font-bold text-xl text-green-800 dark:text-green-100 border-3 border-green-400 dark:border-green-500 flex-shrink-0">
                                                 {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                                             </div>
-                                            <div>
-                                                <p class="font-bold text-gray-900 dark:text-white">{{ auth()->user()->name }}</p>
-                                                <p class="text-sm text-gray-600 dark:text-gray-400">{{ auth()->user()->email }}</p>
+                                            <div class="min-w-0">
+                                                <p class="font-bold text-gray-900 dark:text-white truncate">{{ auth()->user()->name }}</p>
+                                                <p class="text-xs text-gray-600 dark:text-gray-400 truncate">{{ auth()->user()->email }}</p>
                                             </div>
                                         </div>
                                     </div>
                                     
                                     <!-- Menu Items -->
-                                    <a href="{{ route('settings.index') }}" class="block px-4 py-2 text-gray-800 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                                        <i class="fas fa-cog mr-2 text-green-600"></i>Pengaturan
+                                    <a href="{{ route('settings.index') }}" class="flex items-center px-4 py-3 text-gray-800 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 transition">
+                                        <i class="fas fa-cog mr-3 text-green-600 w-5"></i>
+                                        <span>Pengaturan</span>
                                     </a>
                                     
                                     @if(auth()->user()->isAdmin())
-                                        <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-gray-800 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                                            <i class="fas fa-chart-bar mr-2 text-blue-600"></i>Dashboard Admin
+                                        <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-3 text-gray-800 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 transition">
+                                            <i class="fas fa-chart-bar mr-3 text-blue-600 w-5"></i>
+                                            <span>Dashboard Admin</span>
                                         </a>
                                     @endif
                                     
-                                    <hr class="my-2 dark:border-gray-700">
+                                    <div class="my-1 border-t dark:border-gray-700"></div>
                                     
                                     <form action="{{ route('logout') }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="w-full text-left px-4 py-2 text-gray-800 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition">
-                                            <i class="fas fa-sign-out-alt mr-2 text-red-600"></i>Logout
+                                        <button type="submit" class="w-full flex items-center px-4 py-3 text-gray-800 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-gray-700 transition">
+                                            <i class="fas fa-sign-out-alt mr-3 text-red-600 w-5"></i>
+                                            <span>Logout</span>
                                         </button>
                                     </form>
                                 </div>
@@ -296,6 +300,32 @@
         @if (session('info'))
             showToast('{{ session('info') }}', 'info');
         @endif
+
+        // User Menu Dropdown Handler
+        const userMenuBtn = document.getElementById('userMenuBtn');
+        const userDropdown = document.getElementById('userDropdown');
+
+        if (userMenuBtn && userDropdown) {
+            // Toggle dropdown on button click
+            userMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userDropdown.classList.toggle('hidden');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
+                    userDropdown.classList.add('hidden');
+                }
+            });
+
+            // Close dropdown when a link is clicked
+            userDropdown.querySelectorAll('a, button').forEach(el => {
+                el.addEventListener('click', () => {
+                    userDropdown.classList.add('hidden');
+                });
+            });
+        }
     </script>
 </body>
 </html>

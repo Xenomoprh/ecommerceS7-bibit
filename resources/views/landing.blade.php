@@ -230,7 +230,7 @@
                 <!-- Content -->
                 <div class="absolute inset-0 flex flex-col justify-end p-8 text-white transform group-hover:scale-105 transition-transform duration-300">
                     <div class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mb-4 shadow-lg">
-                        <i class="fas fa-flower text-white text-2xl"></i>
+                        <i class="fas fa-clover text-white text-2xl"></i>
                     </div>
                     <h3 class="text-3xl font-bold mb-2">Tanaman Hias</h3>
                     <p class="text-pink-100 mb-4">Monstera, Pothos, Kaktus, Bunga & Lebih</p>
