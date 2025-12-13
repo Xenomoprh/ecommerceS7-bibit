@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Cart;
 use App\Models\Payment;
+use App\Http\Requests\StoreOrderRequest;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -13,19 +14,16 @@ class OrderController extends Controller
     public function index()
     {
         $orders = Order::where('user_id', auth()->id())
-                       ->with('items', 'payment')
+                       ->with(['items.product.category', 'payment', 'user'])
                        ->orderByDesc('created_at')
                        ->paginate(10);
 
         return view('orders.index', compact('orders'));
     }
 
-    public function store(Request $request)
+    public function store(StoreOrderRequest $request)
     {
-        $validated = $request->validate([
-            'address' => 'required|string|max:500',
-            'phone' => 'required|string|max:20',
-        ]);
+        $validated = $request->validated();
 
         // Get cart items
         $cartItems = Cart::where('user_id', auth()->id())
@@ -81,17 +79,17 @@ class OrderController extends Controller
 
     public function show(string $id)
     {
-        $order = Order::where('user_id', auth()->id())
-                      ->with('items', 'payment')
-                      ->findOrFail($id);
+        $order = Order::findOrFail($id);
+        $this->authorize('view', $order);
 
+        $order->load(['items.product.category', 'payment', 'user']);
         return view('orders.show', compact('order'));
     }
 
     // Admin methods
     public function adminIndex(Request $request)
     {
-        $query = Order::with('user', 'items', 'payment');
+        $query = Order::with(['user', 'items.product.category', 'payment']);
 
         // Search by order number or customer name/email
         if ($request->filled('search')) {
@@ -126,12 +124,14 @@ class OrderController extends Controller
 
     public function adminShow(Order $order)
     {
-        $order->load('user', 'items', 'payment');
+        $order->load(['user', 'items.product.category', 'payment']);
         return view('admin.orders.show', compact('order'));
     }
 
     public function updateStatus(Request $request, Order $order)
     {
+        $this->authorize('updateStatus', $order);
+
         $validated = $request->validate([
             'status' => 'required|in:pending,paid,shipped,delivered,cancelled',
         ]);
@@ -143,6 +143,8 @@ class OrderController extends Controller
 
     public function updateShipping(Request $request, Order $order)
     {
+        $this->authorize('updateShipping', $order);
+
         \Log::info('updateShipping called with order id: ' . $order->id);
         \Log::info('Request data: ' . json_encode($request->all()));
         

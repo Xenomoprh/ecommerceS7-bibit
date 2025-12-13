@@ -11,14 +11,26 @@ class CartHelper
         $sessionCart = session()->get('cart', []);
         $cartItems = [];
         
+        if (empty($sessionCart)) {
+            return $cartItems;
+        }
+        
+        // Eager load dengan array of IDs untuk avoid N+1
+        $products = Product::with(['category', 'images'])
+                           ->whereIn('id', array_keys($sessionCart))
+                           ->keyBy('id')
+                           ->get();
+        
         foreach ($sessionCart as $productId => $quantity) {
-            $product = Product::findOrFail($productId);
-            $cartItems[] = [
-                'product_id' => $productId,
-                'product' => $product,
-                'quantity' => $quantity,
-                'subtotal' => $product->price * $quantity,
-            ];
+            if (isset($products[$productId])) {
+                $product = $products[$productId];
+                $cartItems[] = [
+                    'product_id' => $productId,
+                    'product' => $product,
+                    'quantity' => $quantity,
+                    'subtotal' => $product->price * $quantity,
+                ];
+            }
         }
         
         return $cartItems;
@@ -26,7 +38,7 @@ class CartHelper
     
     public static function addToCart($productId, $quantity = 1)
     {
-        $product = Product::findOrFail($productId);
+        $product = Product::with('category')->findOrFail($productId);
         
         if ($product->stock < $quantity) {
             return ['success' => false, 'message' => 'Stok tidak cukup!'];

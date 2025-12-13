@@ -19,10 +19,10 @@ Route::get('/', [ProductController::class, 'landing'])->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/register', [RegisterController::class, 'showRegisterForm'])->name('register.form');
-Route::post('/register', [RegisterController::class, 'register'])->name('register');
+Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:5,1')->name('register');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
+Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Customer Routes
@@ -40,7 +40,7 @@ Route::middleware('auth')->group(function () {
 
     // Payment
     Route::get('/payment/{orderId}', [PaymentController::class, 'show'])->name('payment.show');
-    Route::post('/payment/{orderId}', [PaymentController::class, 'store'])->name('payment.store');
+    Route::post('/payment/{orderId}', [PaymentController::class, 'store'])->middleware('throttle:3,1')->name('payment.store');
     Route::get('/payment/confirm/{paymentId}', [PaymentController::class, 'confirm'])->name('payment.confirm');
 
     // Settings
@@ -59,15 +59,21 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('categories', CategoryController::class);
 
     // Products
-    Route::resource('products', AdminProductController::class);
+    Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
+    Route::get('/products/create', [AdminProductController::class, 'create'])->name('products.create');
+    Route::post('/products', [AdminProductController::class, 'store'])->name('products.store');
+    Route::get('/products/{id}', [AdminProductController::class, 'show'])->name('products.show');
+    Route::get('/products/{id}/edit', [AdminProductController::class, 'edit'])->name('products.edit');
+    Route::put('/products/{id}', [AdminProductController::class, 'update'])->name('products.update');
+    Route::delete('/products/{id}', [AdminProductController::class, 'destroy'])->name('products.destroy');
     
     // Orders
     Route::get('/orders', [OrderController::class, 'adminIndex'])->name('orders.index');
     Route::get('/orders/{order}', [OrderController::class, 'adminShow'])->name('orders.show');
-    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
-    Route::patch('/orders/{order}/shipping', [OrderController::class, 'updateShipping'])->name('orders.updateShipping');
+    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->middleware('throttle:10,1')->name('orders.updateStatus');
+    Route::patch('/orders/{order}/shipping', [OrderController::class, 'updateShipping'])->middleware('throttle:10,1')->name('orders.updateShipping');
     
     // Payments
-    Route::patch('/payments/{paymentId}/status', [PaymentController::class, 'adminUpdateStatus'])->name('payments.updateStatus');
+    Route::patch('/payments/{paymentId}/status', [PaymentController::class, 'adminUpdateStatus'])->middleware('throttle:10,1')->name('payments.updateStatus');
 });
 

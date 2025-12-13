@@ -11,13 +11,76 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
-        <!-- Product Image -->
-        <div class="flex items-center justify-center bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden h-96">
-            <?php if($product->image): ?>
-                <img src="<?php echo e(asset('storage/' . $product->image)); ?>" alt="<?php echo e($product->name); ?>" class="w-full h-full object-cover">
-            <?php else: ?>
-                <i class="fas fa-image text-6xl text-gray-400 dark:text-gray-500"></i>
+        <!-- Product Images Gallery -->
+        <div>
+            <!-- Main Image -->
+            <div class="flex items-center justify-center bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden h-96 mb-4 cursor-pointer group relative" onclick="openLightbox(0)">
+                <?php if($product->images->count() > 0): ?>
+                    <img id="mainImage" src="<?php echo e(asset('storage/' . $product->images->first()->image_path)); ?>" alt="<?php echo e($product->name); ?>" class="w-full h-full object-cover group-hover:opacity-80 transition">
+                <?php elseif($product->image): ?>
+                    <img id="mainImage" src="<?php echo e(asset('storage/' . $product->image)); ?>" alt="<?php echo e($product->name); ?>" class="w-full h-full object-cover group-hover:opacity-80 transition">
+                <?php else: ?>
+                    <i class="fas fa-image text-6xl text-gray-400 dark:text-gray-500"></i>
+                <?php endif; ?>
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                    <div class="bg-black bg-opacity-50 rounded-full p-4">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thumbnail Gallery -->
+            <?php if($product->images->count() > 1): ?>
+                <div class="grid grid-cols-5 gap-2">
+                    <?php $__currentLoopData = $product->images; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $image): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <div class="h-20 bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden cursor-pointer border-2 border-transparent hover:border-green-500 transition" onclick="changeImage('<?php echo e(asset('storage/' . $image->image_path)); ?>', <?php echo e($index); ?>)">
+                            <img src="<?php echo e(asset('storage/' . $image->image_path)); ?>" alt="Thumbnail" class="w-full h-full object-cover">
+                        </div>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                </div>
             <?php endif; ?>
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" class="hidden fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4">
+            <div class="relative w-full max-w-4xl">
+                <!-- Close Button -->
+                <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white text-3xl hover:text-gray-300 transition z-50">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <!-- Main Image -->
+                <div class="flex items-center justify-center bg-black rounded-lg overflow-hidden max-h-[80vh]">
+                    <img id="lightboxImage" src="" alt="Product" class="max-w-full max-h-[80vh] object-contain">
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between mt-4 gap-4">
+                    <button onclick="prevImage()" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg transition flex items-center gap-2">
+                        <i class="fas fa-chevron-left"></i> Sebelumnya
+                    </button>
+                    
+                    <div class="text-white text-center">
+                        <span id="imageCounter">1</span> / <span id="imageTotal">1</span>
+                    </div>
+
+                    <button onclick="nextImage()" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg transition flex items-center gap-2">
+                        Selanjutnya <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Thumbnail Strip -->
+                <div class="flex gap-2 mt-4 overflow-x-auto pb-2">
+                    <?php $__currentLoopData = $product->images; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $image): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <img 
+                            src="<?php echo e(asset('storage/' . $image->image_path)); ?>" 
+                            alt="Thumbnail" 
+                            class="h-16 rounded-lg cursor-pointer border-2 border-transparent hover:border-green-500 transition flex-shrink-0" 
+                            onclick="jumpToImage(<?php echo e($index); ?>)"
+                        >
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                </div>
+            </div>
         </div>
 
         <!-- Product Details -->
@@ -145,6 +208,83 @@
 </div>
 
 <script>
+// Image gallery variables
+let currentImageIndex = 0;
+let allImages = [];
+
+// Initialize all images on page load
+document.addEventListener('DOMContentLoaded', function() {
+    <?php if($product->images->count() > 0): ?>
+        allImages = [
+            <?php $__currentLoopData = $product->images; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $image): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                '<?php echo e(asset('storage/' . $image->image_path)); ?>'<?php echo e(!$loop->last ? ',' : ''); ?>
+
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        ];
+    <?php elseif($product->image): ?>
+        allImages = ['<?php echo e(asset('storage/' . $product->image)); ?>'];
+    <?php endif; ?>
+
+    if (allImages.length > 0) {
+        document.getElementById('imageTotal').textContent = allImages.length;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(event) {
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox.classList.contains('hidden')) return;
+        
+        if (event.key === 'ArrowLeft') prevImage();
+        if (event.key === 'ArrowRight') nextImage();
+        if (event.key === 'Escape') closeLightbox();
+    });
+});
+
+function changeImage(src, index = 0) {
+    document.getElementById('mainImage').src = src;
+    currentImageIndex = index;
+}
+
+function openLightbox(index = 0) {
+    if (allImages.length === 0) return;
+    
+    currentImageIndex = index;
+    document.getElementById('lightboxImage').src = allImages[currentImageIndex];
+    document.getElementById('imageCounter').textContent = currentImageIndex + 1;
+    document.getElementById('lightbox').classList.remove('hidden');
+    document.body.style.overflow = 'hidden'; // Disable scroll
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.add('hidden');
+    document.body.style.overflow = 'auto'; // Enable scroll
+}
+
+function nextImage() {
+    if (currentImageIndex < allImages.length - 1) {
+        currentImageIndex++;
+        updateLightbox();
+    }
+}
+
+function prevImage() {
+    if (currentImageIndex > 0) {
+        currentImageIndex--;
+        updateLightbox();
+    }
+}
+
+function jumpToImage(index) {
+    currentImageIndex = index;
+    updateLightbox();
+}
+
+function updateLightbox() {
+    document.getElementById('lightboxImage').src = allImages[currentImageIndex];
+    document.getElementById('imageCounter').textContent = currentImageIndex + 1;
+    document.getElementById('mainImage').src = allImages[currentImageIndex];
+}
+
 function incrementQty(max) {
     const input = document.getElementById('quantity');
     if (parseInt(input.value) < max) {
@@ -158,6 +298,18 @@ function decrementQty() {
         input.value = parseInt(input.value) - 1;
     }
 }
+
+// Close lightbox when clicking outside the image
+document.addEventListener('DOMContentLoaded', function() {
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox) {
+        lightbox.addEventListener('click', function(event) {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    }
+});
 </script>
 <?php $__env->stopSection(); ?>
 

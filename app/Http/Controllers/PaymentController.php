@@ -11,9 +11,10 @@ class PaymentController extends Controller
     public function show($orderId)
     {
         $order = Order::where('user_id', auth()->id())
+                      ->with(['items.product.category', 'payment', 'user'])
                       ->findOrFail($orderId);
         
-        $payment = Payment::where('order_id', $order->id)->first();
+        $payment = $order->payment;
 
         return view('payment.show', compact('order', 'payment'));
     }
@@ -21,9 +22,10 @@ class PaymentController extends Controller
     public function store(Request $request, $orderId)
     {
         $order = Order::where('user_id', auth()->id())
+                      ->with('payment')
                       ->findOrFail($orderId);
 
-        $payment = Payment::where('order_id', $order->id)->first();
+        $payment = $order->payment;
 
         if (!$payment) {
             return back()->with('error', 'Pembayaran tidak ditemukan!');
@@ -48,7 +50,7 @@ class PaymentController extends Controller
 
     public function confirm($paymentId)
     {
-        $payment = Payment::findOrFail($paymentId);
+        $payment = Payment::with(['order.user', 'order.items.product'])->findOrFail($paymentId);
         
         // Check if user is owner of order
         if ($payment->order->user_id !== auth()->id()) {
@@ -61,7 +63,7 @@ class PaymentController extends Controller
     // Admin methods
     public function adminUpdateStatus(Request $request, $paymentId)
     {
-        $payment = Payment::findOrFail($paymentId);
+        $payment = Payment::with(['order.user', 'order.items.product'])->findOrFail($paymentId);
 
         $validated = $request->validate([
             'status' => 'required|in:pending,confirmed,failed',

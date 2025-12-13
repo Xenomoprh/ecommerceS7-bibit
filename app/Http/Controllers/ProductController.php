@@ -16,7 +16,7 @@ class ProductController extends Controller
     public function index(Request $request)
     {
         $categories = Category::all();
-        $products = Product::query()->with('images');
+        $products = Product::query()->with(['category', 'images']);
 
         if ($request->has('category') && $request->category != '') {
             $category = Category::where('slug', $request->category)->first();
@@ -37,10 +37,10 @@ class ProductController extends Controller
 
     public function show($slug)
     {
-        $product = Product::where('slug', $slug)->with('specifications', 'category', 'images', 'orderItems')->firstOrFail();
+        $product = Product::where('slug', $slug)->with(['specifications', 'category', 'images', 'orderItems'])->firstOrFail();
         $relatedProducts = Product::where('category_id', $product->category_id)
                                    ->where('id', '!=', $product->id)
-                                   ->with('images')
+                                   ->with(['category', 'images'])
                                    ->limit(4)
                                    ->get();
 
