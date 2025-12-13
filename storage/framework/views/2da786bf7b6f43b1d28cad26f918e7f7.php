@@ -31,6 +31,7 @@
         })();
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <?php echo $__env->yieldPushContent('styles'); ?>
     <style>
         .navbar-sticky {
             position: sticky;
@@ -329,6 +330,7 @@
             });
         }
     </script>
+    <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>
 <?php /**PATH C:\laragon\www\ecommerceS7\resources\views/layouts/app.blade.php ENDPATH**/ ?>

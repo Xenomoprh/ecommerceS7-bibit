@@ -3,13 +3,17 @@
 
 <?php $__env->startSection('title', 'Beranda - Cyrus Bibit Berkualitas'); ?>
 
+<?php $__env->startPush('styles'); ?>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<?php $__env->stopPush(); ?>
+
 <?php $__env->startSection('content'); ?>
 <!-- Hero Section with Image -->
 <section class="relative bg-white dark:bg-gray-900 overflow-hidden pt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-screen">
             <!-- Left Content -->
-            <div class="space-y-8">
+            <div class="space-y-8" data-aos="fade-right" data-aos-duration="1000">
                 <div class="space-y-4">
                     <span class="inline-block bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 px-4 py-2 rounded-full text-sm font-semibold">
                         🌱 Bibit Pilihan Premium
@@ -72,7 +76,7 @@
             </div>
 
             <!-- Right Image Section -->
-            <div class="relative h-full hidden lg:flex items-center justify-center">
+            <div class="relative h-full hidden lg:flex items-center justify-center" data-aos="fade-left" data-aos-duration="1000">
                 <div class="relative w-full aspect-square">
                     <!-- Decorative Elements -->
                     <div class="absolute top-0 right-0 w-72 h-72 bg-green-100 dark:bg-green-900 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
@@ -81,7 +85,7 @@
 
                     <!-- Main Image -->
                     <div class="relative z-10">
-                        <img src="<?php echo e(asset('images/hero-plants.jpg')); ?>" alt="Bibit Berkualitas" class="w-full h-full object-cover rounded-3xl shadow-2xl">
+                        <img src="<?php echo e(asset('images/hero-plants.jpg')); ?>" alt="Bibit Berkualitas" class="w-full h-full object-cover rounded-3xl shadow-2xl" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -99,7 +103,7 @@
 <!-- Features Section -->
 <section class="bg-gray-50 dark:bg-gray-800 py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
+        <div class="text-center mb-16" data-aos="fade-up">
             <h2 class="text-5xl font-bold text-gray-900 dark:text-white mb-4">Mengapa Pilih CYRUS?</h2>
             <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
                 Kami berkomitmen memberikan pengalaman terbaik dalam setiap transaksi
@@ -108,7 +112,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <!-- Feature 1 -->
-            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300">
+            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
                 <div class="relative mb-6">
                     <div class="absolute inset-0 bg-green-100 dark:bg-green-900 rounded-full blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
                     <div class="relative w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto">
@@ -122,7 +126,7 @@
             </div>
 
             <!-- Feature 2 -->
-            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300">
+            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
                 <div class="relative mb-6">
                     <div class="absolute inset-0 bg-blue-100 dark:bg-blue-900 rounded-full blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
                     <div class="relative w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto">
@@ -136,7 +140,7 @@
             </div>
 
             <!-- Feature 3 -->
-            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300">
+            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
                 <div class="relative mb-6">
                     <div class="absolute inset-0 bg-purple-100 dark:bg-purple-900 rounded-full blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
                     <div class="relative w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto">
@@ -150,7 +154,7 @@
             </div>
 
             <!-- Feature 4 -->
-            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300">
+            <div class="group bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-md hover:shadow-2xl hover:scale-105 transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
                 <div class="relative mb-6">
                     <div class="absolute inset-0 bg-red-100 dark:bg-red-900 rounded-full blur opacity-75 group-hover:opacity-100 transition-opacity"></div>
                     <div class="relative w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto">
@@ -169,7 +173,7 @@
 <!-- Categories Section -->
 <section id="kategori" class="py-20 bg-white dark:bg-gray-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
+        <div class="text-center mb-16" data-aos="fade-up">
             <h2 class="text-5xl font-bold text-gray-900 dark:text-white mb-4">Kategori Bibit Kami</h2>
             <p class="text-xl text-gray-600 dark:text-gray-400">
                 Pilih dari berbagai kategori bibit berkualitas tinggi
@@ -178,9 +182,9 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Buah Card -->
-            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96">
+            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96" data-aos="fade-up" data-aos-delay="100">
                 <!-- Image Background -->
-                <img src="<?php echo e(asset('images/category-buah.jpg')); ?>" alt="Bibit Buah" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                <img src="<?php echo e(asset('images/category-buah.jpg')); ?>" alt="Bibit Buah" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy">
                 
                 <!-- Overlay -->
                 <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70 group-hover:opacity-80 transition-opacity"></div>
@@ -199,9 +203,9 @@
             </div>
 
             <!-- Rempah Card -->
-            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96">
+            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96" data-aos="fade-up" data-aos-delay="200">
                 <!-- Image Background -->
-                <img src="<?php echo e(asset('images/category-rempah.jpg')); ?>" alt="Bibit Rempah" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                <img src="<?php echo e(asset('images/category-rempah.jpg')); ?>" alt="Bibit Rempah" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy">
                 
                 <!-- Overlay -->
                 <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70 group-hover:opacity-80 transition-opacity"></div>
@@ -220,9 +224,9 @@
             </div>
 
             <!-- Hias Card -->
-            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96">
+            <div class="group relative overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 h-96" data-aos="fade-up" data-aos-delay="300">
                 <!-- Image Background -->
-                <img src="<?php echo e(asset('images/category-hias.jpg')); ?>" alt="Tanaman Hias" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                <img src="<?php echo e(asset('images/category-hias.jpg')); ?>" alt="Tanaman Hias" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" loading="lazy">
                 
                 <!-- Overlay -->
                 <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-70 group-hover:opacity-80 transition-opacity"></div>
@@ -245,7 +249,7 @@
 
 <!-- Stats Section -->
 <section class="bg-gradient-to-r from-green-600 to-green-700 dark:from-green-900 dark:to-green-800 py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="fade-up">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div class="text-center text-white">
                 <div class="text-5xl font-bold mb-2"><?php echo e(\App\Models\Product::count()); ?>+</div>
@@ -269,7 +273,7 @@
 
 <!-- CTA Final Section -->
 <section class="bg-white dark:bg-gray-900 py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
         <h2 class="text-5xl font-bold text-gray-900 dark:text-white mb-6">
             Siap Memulai Petualangan Berkebun?
         </h2>
@@ -308,6 +312,16 @@
         animation-delay: 4s;
     }
 </style>
+
+<?php $__env->startPush('scripts'); ?>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+        });
+    </script>
+<?php $__env->stopPush(); ?>
 
 <?php $__env->stopSection(); ?>
 <?php echo $__env->make('layouts.app', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH C:\laragon\www\ecommerceS7\resources\views/landing.blade.php ENDPATH**/ ?>
